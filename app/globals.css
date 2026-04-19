@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Sedona Beauty Bar — Desert-Inspired Luxury Palette
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors — Sedona Desert Luxe */
+  --sandstone: #D4B896;
+  --sandstone-light: #E8D5BC;
+  --sandstone-dark: #B89B76;
+  --clay: #C4956A;
+  --terracotta: #C07A56;
+  --terracotta-muted: #D4956E;
+  --blush: #E8C4B8;
+  --blush-light: #F5E1DA;
+  --champagne: #F5EDE4;
+  --champagne-light: #FAF6F1;
+  --cream: #FBF8F4;
+  --warm-white: #FEFCFA;
+  --warm-gray: #6A6158;
+  --warm-gray-light: #8A8078;
+  --warm-gray-dark: #4A4238;
+  --charcoal: #2D2926;
+  --espresso: #1E1B18;
+
+  --background: #FEFCFA;
+  --foreground: #2D2926;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-sandstone: var(--sandstone);
+  --color-sandstone-light: var(--sandstone-light);
+  --color-sandstone-dark: var(--sandstone-dark);
+  --color-clay: var(--clay);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-muted: var(--terracotta-muted);
+  --color-blush: var(--blush);
+  --color-blush-light: var(--blush-light);
+  --color-champagne: var(--champagne);
+  --color-champagne-light: var(--champagne-light);
+  --color-cream: var(--cream);
+  --color-warm-white: var(--warm-white);
+  --color-warm-gray: var(--warm-gray);
+  --color-warm-gray-light: var(--warm-gray-light);
+  --color-warm-gray-dark: var(--warm-gray-dark);
+  --color-charcoal: var(--charcoal);
+  --color-espresso: var(--espresso);
+  --font-sans: var(--font-primary);
+  --font-display: var(--font-heading);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling with reduced motion support */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--blush);
+  color: var(--charcoal);
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--champagne-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sandstone);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--warm-gray);
 }
